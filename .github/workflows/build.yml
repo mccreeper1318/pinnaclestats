@@ -54,11 +54,15 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          prerelease_version="$(./gradlew properties -q --no-daemon -PreleaseVersion=1.1.1-beta.1 | sed -n 's/^version: //p')"
-          if [[ "$prerelease_version" != "1.1.1-beta.1" ]]; then
-            echo "Gradle releaseVersion override did not resolve to 1.1.1-beta.1." >&2
+          prerelease_version="$(./gradlew properties -q --no-daemon -PreleaseVersion=1.1.2-beta.1 | sed -n 's/^version: //p')"
+          if [[ "$prerelease_version" != "1.1.2-beta.1" ]]; then
+            echo "Gradle releaseVersion override did not resolve to 1.1.2-beta.1." >&2
             exit 1
           fi
+
+      - name: Verify Paper 26.3 compatibility
+        run: |
+          ./gradlew clean compileJava --no-daemon -PpaperApiVersion=26.3.build.178-stable
 
       - name: Build and test
         run: ./gradlew clean build --no-daemon
