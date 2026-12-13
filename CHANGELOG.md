@@ -11,8 +11,7 @@ All notable PinnacleStats changes are documented here. Historical entries are ba
 
 ### Dependencies
 
-- Updated the Paper API development pin to `26.4.build.61-alpha` pending a stable build. (#53)
-
+- Updated the Paper API development pin to `26.4.build.65-alpha` pending a stable build. (#53)
 - Updated `gradle-wrapper` from `9.8.2` to `9.9.3` via Dependabot (#52).
 
 ## 1.1.1
