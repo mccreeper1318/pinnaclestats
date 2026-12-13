@@ -3,14 +3,18 @@ plugins {
 }
 
 group = "io.github.mccreeper1318"
-version = providers.gradleProperty("releaseVersion").orElse("1.1.1").get()
+version = providers.gradleProperty("releaseVersion").orElse("1.1.2").get()
 
 java {
     toolchain.languageVersion.set(JavaLanguageVersion.of(25))
 }
 
+// Keep Paper API versions explicitly pinned. The property override is used by CI
+// to compile against the oldest supported Paper version.
+val paperApiVersion = providers.gradleProperty("paperApiVersion").orElse("26.4.build.65-alpha")
+
 dependencies {
-    compileOnly("io.papermc.paper:paper-api:26.3.build.178-stable")
+    compileOnly("io.papermc.paper:paper-api:${paperApiVersion.get()}")
     testImplementation(platform("org.junit:junit-bom:6.1.3"))
     testImplementation("org.junit.jupiter:junit-jupiter")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")

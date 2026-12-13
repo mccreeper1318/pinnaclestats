@@ -2,10 +2,16 @@
 
 All notable PinnacleStats changes are documented here. Historical entries are based on the published GitHub release notes and repository release history.
 
-## 1.1.2 - Unreleased
+## 1.1.2
+
+### Changed
+
+- Prepared Paper 26.4 compatibility while retaining the Paper 26.3 API baseline and Java 25. (#53)
+- Added a Paper 26.3 compile check and updated version metadata and compatibility documentation. (#53)
 
 ### Dependencies
 
+- Updated the Paper API development pin to `26.4.build.65-alpha` pending a stable build. (#53)
 - Updated `gradle-wrapper` from `9.8.2` to `9.9.3` via Dependabot (#52).
 
 ## 1.1.1

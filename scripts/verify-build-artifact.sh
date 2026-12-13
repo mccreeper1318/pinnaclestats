@@ -22,6 +22,12 @@ if [[ "$plugin_version" != "$project_version" ]]; then
     exit 1
 fi
 
+plugin_api_version="$(unzip -p "$jar_path" plugin.yml | sed -n 's/^api-version:[[:space:]]*//p' | head -n 1 | tr -d "\"'")"
+if [[ "$plugin_api_version" != "26.3" ]]; then
+    echo "Expected plugin API version 26.3 for backward compatibility, found $plugin_api_version." >&2
+    exit 1
+fi
+
 javap_output="$(javap -classpath "$jar_path" -verbose io.github.mccreeper1318.pinnaclestats.PinnacleStatsPlugin)"
 if ! grep -Fq "major version: 69" <<<"$javap_output"; then
     echo "PinnacleStatsPlugin is not compiled as Java 25 bytecode (major version 69)." >&2
