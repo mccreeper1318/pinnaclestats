@@ -2,6 +2,12 @@
 
 All notable PinnacleStats changes are documented here. Historical entries are based on the published GitHub release notes and repository release history.
 
+## 1.1.2 - Unreleased
+
+### Dependencies
+
+- Updated `gradle-wrapper` from `9.8.2` to `9.9.3` via Dependabot (#52).
+
 ## 1.1.1
 
 ### Changed
