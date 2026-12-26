@@ -8,10 +8,16 @@ All notable PinnacleStats changes are documented here. Historical entries are ba
 
 - Prepared Paper 26.4 compatibility while retaining the Paper 26.3 API baseline and Java 25. (#53)
 - Added a Paper 26.3 compile check and updated version metadata and compatibility documentation. (#53)
+- Prepared Beta 1 for Paper 26.4.1 with expanded statistics parsing, save-order, and prerelease package regression checks and updated setup documentation. (#56)
+
+### Fixed
+
+- Save online players before the configured final statistics refresh during orderly server shutdown; avoid stale final exports when the required save cannot run or fails. (#56)
+- Refresh departing players by UUID after quit processing so name overrides do not prevent updates. (#56)
 
 ### Dependencies
 
-- Updated the Paper API development pin to `26.4.build.65-alpha` pending a stable build. (#53)
+- Updated the Paper API development pin to `26.4.1.build.90-beta` for Beta 1; final stable API update remains pending. (#53, #56)
 - Updated `gradle-wrapper` from `9.8.2` to `9.9.3` via Dependabot (#52).
 
 ## 1.1.1

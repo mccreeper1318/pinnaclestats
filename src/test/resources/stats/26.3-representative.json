@@ -1,0 +1,27 @@
+{
+  "stats": {
+    "minecraft:custom": {
+      "minecraft:play_time": 72000,
+      "minecraft:deaths": 3,
+      "minecraft:mob_kills": 9,
+      "minecraft:player_kills": 2,
+      "minecraft:jump": 42,
+      "minecraft:walk_one_cm": 12345,
+      "minecraft:sprint_one_cm": 4500,
+      "minecraft:swim_one_cm": 6700,
+      "minecraft:boat_one_cm": 8900,
+      "minecraft:horse_one_cm": 12000,
+      "minecraft:fly_one_cm": 2300,
+      "minecraft:aviate_one_cm": 3400,
+      "minecraft:animals_bred": 4,
+      "minecraft:fish_caught": 5,
+      "minecraft:traded_with_villager": 6
+    },
+    "minecraft:mined": {"minecraft:stone": 123},
+    "minecraft:killed": {"minecraft:zombie": 8},
+    "minecraft:used": {"minecraft:diamond_pickaxe": 7},
+    "minecraft:crafted": {"minecraft:torch": 64},
+    "minecraft:broken": {"minecraft:diamond_pickaxe": 1},
+    "minecraft:picked_up": {"minecraft:diamond": 5}
+  }
+}

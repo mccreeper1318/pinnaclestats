@@ -14,8 +14,7 @@ public final class PlayerStatListener implements Listener {
     @EventHandler
     public void onQuit(PlayerQuitEvent event) {
         if (plugin.settings().refreshOnPlayerQuit()) {
-            String playerName = event.getPlayer().getName();
-            plugin.refreshOneAfterQuit(playerName);
+            plugin.refreshOneAfterQuit(event.getPlayer().getUniqueId());
         }
     }
 }

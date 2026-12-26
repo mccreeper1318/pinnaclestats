@@ -4,6 +4,7 @@ import org.bukkit.Bukkit;
 import org.bukkit.plugin.Plugin;
 import org.bukkit.plugin.java.JavaPlugin;
 
+import java.util.UUID;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.concurrent.locks.ReentrantLock;
@@ -64,15 +65,19 @@ public final class PinnacleStatsPlugin extends JavaPlugin {
         try {
             // Shutdown work uses one immutable snapshot from start to finish.
             PluginSettings cfg = settings.get();
-            if (cfg != null && cfg.refreshOnServerStop() && statsCache != null) {
-                try {
-                    statsCache.refreshAll(cfg);
-                    if (cfg.exportAfterRefresh() && statsExporter != null) {
-                        statsExporter.exportLocalOnly(cfg);
-                    }
-                } catch (Exception ex) {
-                    getLogger().warning("Could not refresh stats during shutdown: " + ex.getMessage());
-                }
+            if (cfg != null && statsCache != null) {
+                ShutdownStatsRefresh.run(
+                        cfg.refreshOnServerStop(),
+                        Bukkit::isStopping,
+                        Bukkit::isPrimaryThread,
+                        () -> !Bukkit.getOnlinePlayers().isEmpty(),
+                        Bukkit::savePlayers,
+                        () -> statsCache.refreshAll(cfg),
+                        cfg.exportAfterRefresh() && statsExporter != null
+                                ? () -> statsExporter.exportLocalOnly(cfg)
+                                : null,
+                        message -> getLogger().warning(message)
+                );
             }
         } finally {
             operationLock.unlock();
@@ -134,9 +139,13 @@ public final class PinnacleStatsPlugin extends JavaPlugin {
         }
     }
 
-    public void refreshOneAfterQuit(String player) {
+    public void refreshOneAfterQuit(UUID playerId) {
         if (shuttingDown.get()) return;
-        Bukkit.getScheduler().runTask(this, () -> refreshOneAsync(player));
+        DeferredQuitRefresh.schedule(
+                playerId,
+                task -> Bukkit.getScheduler().runTask(this, task),
+                this::refreshOneAsync
+        );
     }
 
     public boolean exportAsync(boolean publishToGitHub, Consumer<StatsExporter.ExportResult> callback) {
