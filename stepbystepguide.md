@@ -36,7 +36,7 @@ Start with the common installation steps below. After they work, continue to the
 
 Make sure you have:
 
-1. A Paper server supported by the PinnacleStats release. PinnacleStats 1.1.2 targets Paper 26.3, with experimental Paper 26.4 compatibility under development. Wait for confirmed stable support before using Paper 26.4 in production.
+1. A Paper server supported by the PinnacleStats release. PinnacleStats 1.1.2-beta.1 targets Paper 26.4.1 Beta for testing, with Paper 26.3 source compatibility retained. Wait for confirmed stable support before using Paper 26.4.1 in production.
 2. Java 25.
 3. Access to the server files through a hosting control panel, file manager, SFTP client, or the server computer.
 4. Permission to stop and start the Minecraft server.
@@ -54,7 +54,7 @@ The examples use commands such as `/pstats status`. Include the slash in Minecra
 1. Open the PinnacleStats repository on GitHub.
 2. Open **Releases**.
 3. Open the release you want to install.
-4. Download the file named like `PinnacleStats-1.1.2.jar` from the release assets.
+4. Download the file named like `PinnacleStats-1.1.2.jar` for a stable release or `PinnacleStats-1.1.2-beta.1.jar` for Beta 1 from the release assets.
 5. Do not download the automatically generated **Source code** ZIP or TAR file. Paper needs the `.jar` file.
 
 ### Step 2: Back up an existing installation
@@ -117,6 +117,18 @@ stats:
 7. Run `/pstats status` and check the displayed statistics folder.
 
 Paths in `config.yml` are relative to the Minecraft server's main directory unless an absolute path is entered.
+
+### When online players' statistics appear out of date
+
+PinnacleStats reads saved files, so online players' latest activity may not appear until the server saves their data. On Paper 26.4.1, open `config/paper-global.yml` if you need to check the server's save settings:
+
+- Confirm `stats.disable-saving` is `false`.
+- Check `players.auto-save.rate` (in ticks). A value of `-1` uses `misc.auto-save-interval`.
+- Keep the normal server save settings unless you have a reason to change them. Refreshing the plugin more often does not make Paper save players more often.
+
+With the default PinnacleStats settings, a player's quit refresh uses their UUID after the quit save, so a website name override will not prevent the refresh. On a normal server stop, the plugin requests a save of remaining online players before its final refresh and optional local export. It does not automatically publish to GitHub as part of shutdown.
+
+These Paper settings are not part of `plugins/PinnacleStats/config.yml`, and no existing plugin settings need to be migrated.
 
 ### Step 2: Load the statistics
 

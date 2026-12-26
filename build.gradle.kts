@@ -11,7 +11,7 @@ java {
 
 // Keep Paper API versions explicitly pinned. The property override is used by CI
 // to compile against the oldest supported Paper version.
-val paperApiVersion = providers.gradleProperty("paperApiVersion").orElse("26.4.build.65-alpha")
+val paperApiVersion = providers.gradleProperty("paperApiVersion").orElse("26.4.1.build.90-beta")
 
 dependencies {
     compileOnly("io.papermc.paper:paper-api:${paperApiVersion.get()}")

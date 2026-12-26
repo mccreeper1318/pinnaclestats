@@ -1,0 +1,30 @@
+{
+  "stats": {
+    "minecraft:custom": {
+      "minecraft:play_time": 144000,
+      "minecraft:deaths": 4,
+      "minecraft:mob_kills": 13,
+      "minecraft:player_kills": 2,
+      "minecraft:jump": 100,
+      "minecraft:walk_one_cm": 15055,
+      "minecraft:sprint_one_cm": 5000,
+      "minecraft:swim_one_cm": 7000,
+      "minecraft:boat_one_cm": 9000,
+      "minecraft:horse_one_cm": 14000,
+      "minecraft:fly_one_cm": 2500,
+      "minecraft:aviate_one_cm": 3500,
+      "minecraft:animals_bred": 8,
+      "minecraft:fish_caught": 9,
+      "minecraft:traded_with_villager": 10,
+      "fixture:unrecognized_stat": 99
+    },
+    "minecraft:mined": {"minecraft:stone": 150, "fixture:future_block": 200},
+    "minecraft:killed": {"minecraft:zombie": 8, "fixture:future_mob": 12},
+    "minecraft:used": {"minecraft:diamond_pickaxe": 7, "fixture:future_tool": 10},
+    "minecraft:crafted": {"minecraft:torch": 64, "fixture:future_item": 80},
+    "minecraft:broken": {"minecraft:diamond_pickaxe": 1, "fixture:future_tool": 2},
+    "minecraft:picked_up": {"minecraft:diamond": 5, "fixture:future_item": 20},
+    "fixture:unknown_category": {"fixture:ignored": 999}
+  },
+  "fixture_metadata": {"format": "additional root field"}
+}

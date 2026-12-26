@@ -17,7 +17,7 @@ PinnacleStats does not modify player statistics or gameplay.
 ## Requirements
 
 - Java 25.
-- PinnacleStats 1.1.2 targets Paper 26.3 and is being prepared for Paper 26.4. Paper 26.4 support is experimental until a stable Paper build is available and compatibility has been verified.
+- PinnacleStats 1.1.2-beta.1 targets Paper 26.4.1 Beta for testing, with Paper 26.3 source compatibility retained. Paper 26.4.1 support is experimental until a stable Paper build is available and compatibility has been verified.
 - The plugin declares API version `26.3` and is not intended for Paper 26.2 or earlier.
 - Operator access or the `pinnaclestats.admin` permission for administrative commands.
 - A GitHub token only if GitHub publishing is enabled.
@@ -66,13 +66,25 @@ stats:
 | Setting | Purpose |
 |---|---|
 | `refresh-interval-minutes` | Runs a complete refresh at this interval. Set it to `0` for manual refreshes only. |
-| `refresh-on-player-quit` | Refreshes a departing player's saved statistics after Paper finishes quit processing. |
-| `refresh-on-server-stop` | Performs a final complete refresh during an orderly shutdown. |
+| `refresh-on-player-quit` | Refreshes a departing player's saved statistics by UUID after Paper finishes quit processing, even when a website name override differs from the player's username. |
+| `refresh-on-server-stop` | Saves online players before the final statistics refresh during an orderly server shutdown. If local automatic export is enabled, the final refresh updates the local files without publishing to GitHub. |
 | `max-top-blocks` | Maximum number of mined-block entries included in each profile. |
 | `max-top-mobs` | Maximum number of mob entries included in each profile. |
 | `max-top-items` | Maximum number of item entries included in each item category. |
 
-Refreshes, exports, and GitHub publications are processed outside the main server thread and serialized to prevent overlapping writes.
+Regular refreshes, exports, and GitHub publications are processed outside the main server thread and serialized to prevent overlapping writes. During an orderly server shutdown, the final player save, refresh and optional local export run before the plugin finishes disabling. If the required save throws an error or shutdown is not on the primary thread, the plugin logs a warning and skips the final refresh/export rather than intentionally replacing the last export with stale data.
+
+### Saved statistics and Paper 26.4.1
+
+PinnacleStats reads statistics from disk, not the live in-memory counters. While players are online, their totals may lag until Paper saves player data. Quit-triggered refreshes wait until the next server tick; enabling the shutdown refresh requests one final save of online players before reading the statistics files.
+
+Paper 26.4 moved server settings into Paper's own configuration files. In Paper 26.4.1, look in `config/paper-global.yml`:
+
+- `misc.auto-save-interval`: global save interval, in ticks.
+- `players.auto-save.rate`: player save rate, in ticks; `-1` uses the global interval.
+- `stats.disable-saving`: keep this `false` for statistics files to update. PinnacleStats cannot export new statistics that Paper has not saved.
+
+These are Paper server settings, not new PinnacleStats configuration keys. Your existing PinnacleStats config and statistics directory remain unchanged.
 
 ## Privacy settings
 
